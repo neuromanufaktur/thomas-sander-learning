@@ -1,26 +1,93 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+* { box-sizing: border-box; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Prose styles for module content */
+.prose {
+  color: #18181b;
+  line-height: 1.8;
+  font-size: 1rem;
+}
+.prose h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-top: 2rem;
+  margin-bottom: 0.625rem;
+  color: #09090b;
+}
+.prose h3 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: #18181b;
+}
+.prose h4 {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  margin-top: 1.25rem;
+  margin-bottom: 0.375rem;
+  color: #27272a;
+}
+.prose p { margin: 0 0 1rem; }
+.prose ul { padding-left: 1.375rem; margin-bottom: 1rem; }
+.prose li { margin-bottom: 0.3rem; }
+.prose strong { font-weight: 600; color: #09090b; }
+.prose hr { border: none; border-top: 1px solid #e4e4e7; margin: 1.75rem 0; }
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.25rem;
+  font-size: 0.875rem;
+}
+.prose th {
+  background: #fafafa;
+  padding: 0.5rem 0.875rem;
+  text-align: left;
+  font-weight: 600;
+  border: 1px solid #e4e4e7;
+  font-size: 0.8125rem;
+  color: #52525b;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.prose td {
+  padding: 0.5rem 0.875rem;
+  border: 1px solid #e4e4e7;
+  vertical-align: top;
+  color: #27272a;
+}
+
+.prose pre {
+  background: #fafafa;
+  border: 1px solid #e4e4e7;
+  border-radius: 10px;
+  padding: 1rem 1.125rem;
+  font-family: "SF Mono", "Fira Code", monospace;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  overflow-x: auto;
+  margin-bottom: 1rem;
+  white-space: pre;
+  color: #3f3f46;
+}
+.prose code { font-family: inherit; font-size: 0.875rem; }
+
+/* Print styles for certificate */
+@media print {
+  body * { visibility: hidden; }
+  #certificate, #certificate * { visibility: visible; }
+  #certificate { position: fixed; inset: 0; }
 }
