@@ -1,3 +1,5 @@
+const STORAGE_KEY = "aaa_progress";
+
 export interface ModuleProgress {
   completed: boolean;
   score: number;
@@ -7,47 +9,66 @@ export interface ModuleProgress {
 
 export interface CourseProgress {
   modules: Record<string, ModuleProgress>;
-  startedAt?: string;
   completedAt?: string;
-  userName?: string;
 }
 
-const STORAGE_KEY = "aaa_progress";
+export interface AllProgress {
+  courses: Record<string, CourseProgress>;
+  startedAt?: string;
+}
 
-export function getProgress(): CourseProgress {
-  if (typeof window === "undefined") return { modules: {} };
+function getAllProgress(): AllProgress {
+  if (typeof window === "undefined") return { courses: {} };
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : { modules: {} };
+    return raw ? JSON.parse(raw) : { courses: {} };
   } catch {
-    return { modules: {} };
+    return { courses: {} };
   }
 }
 
-export function saveModuleProgress(moduleId: string, score: number, total: number) {
-  const progress = getProgress();
-  if (!progress.startedAt) progress.startedAt = new Date().toISOString();
-  progress.modules[moduleId] = {
+function saveAllProgress(progress: AllProgress): void {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+}
+
+export function getCourseProgress(courseId: string): CourseProgress {
+  const all = getAllProgress();
+  return all.courses[courseId] ?? { modules: {} };
+}
+
+export function saveModuleProgress(
+  courseId: string,
+  moduleId: string,
+  score: number,
+  total: number
+): void {
+  const all = getAllProgress();
+  if (!all.startedAt) all.startedAt = new Date().toISOString();
+  if (!all.courses[courseId]) all.courses[courseId] = { modules: {} };
+  all.courses[courseId].modules[moduleId] = {
     completed: true,
     score,
     totalQuestions: total,
-    completedAt: new Date().toISOString()
+    completedAt: new Date().toISOString(),
   };
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+  saveAllProgress(all);
 }
 
-export function saveUserName(name: string) {
-  const progress = getProgress();
-  progress.userName = name;
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+export function markCourseCompleted(courseId: string): void {
+  const all = getAllProgress();
+  if (!all.courses[courseId]) all.courses[courseId] = { modules: {} };
+  all.courses[courseId].completedAt = new Date().toISOString();
+  saveAllProgress(all);
 }
 
-export function markCourseCompleted() {
-  const progress = getProgress();
-  progress.completedAt = new Date().toISOString();
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+export function isCourseComplete(courseId: string, totalModules: number): boolean {
+  const cp = getCourseProgress(courseId);
+  const completedCount = Object.values(cp.modules).filter((m) => m.completed).length;
+  return completedCount >= totalModules;
 }
 
-export function resetProgress() {
-  localStorage.removeItem(STORAGE_KEY);
+export function resetAllProgress(): void {
+  if (typeof window !== "undefined") {
+    localStorage.removeItem(STORAGE_KEY);
+  }
 }
