@@ -7,7 +7,7 @@ export interface CertificateData {
 }
 
 export function generateCertId(name: string, completedAt: string): string {
-  const raw = `${name}-${completedAt}-thomas-sander-learning`;
+  const raw = `${name}-${completedAt}-ai-act-academy`;
   let hash = 0;
   for (let i = 0; i < raw.length; i++) {
     const char = raw.charCodeAt(i);
@@ -15,7 +15,7 @@ export function generateCertId(name: string, completedAt: string): string {
     hash = hash & hash;
   }
   const base = Math.abs(hash).toString(36).toUpperCase().padStart(8, "0");
-  return `TSL-${base.slice(0, 4)}-${base.slice(4, 8)}`;
+  return `AAA-${base.slice(0, 4)}-${base.slice(4, 8)}`;
 }
 
 export function encodeCertificate(data: CertificateData): string {

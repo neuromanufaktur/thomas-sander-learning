@@ -13,8 +13,8 @@ export default function HomePage() {
         </div>
 
         <h1 className="text-[2.625rem] leading-[1.1] font-bold tracking-tight mb-5 max-w-xs">
-          Thomas Sander<br />
-          <span className="text-zinc-400">Learning</span>
+          AI Act<br />
+          <span className="text-zinc-400">Academy</span>
         </h1>
 
         <p className="text-zinc-400 text-base leading-relaxed mb-10 max-w-xs">
@@ -86,7 +86,7 @@ export default function HomePage() {
       {/* ── Footer ── */}
       <footer className="border-t border-zinc-100 py-5 px-6">
         <p className="text-xs text-zinc-400 text-center">
-          Thomas Sander Learning · EU AI Act Grundlagenschulung
+          AI Act Academy · EU AI Act Grundlagenschulung
         </p>
       </footer>
     </main>

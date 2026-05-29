@@ -9,10 +9,10 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Thomas Sander Learning — AI Act",
+  title: "AI Act Academy",
   description: "Den EU AI Act verstehen. 8 Module, Quiz, digitales Zertifikat. Kostenlos und ohne Anmeldung.",
   openGraph: {
-    title: "Thomas Sander Learning — AI Act",
+    title: "AI Act Academy",
     description: "Den EU AI Act verstehen. 8 Module, Quiz, digitales Zertifikat.",
     type: "website",
   },

@@ -38,14 +38,14 @@ export default function VerifyContent() {
           <div className="w-8 h-8 bg-zinc-900 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0">✓</div>
           <div>
             <p className="text-sm font-semibold text-zinc-900">Zertifikat verifiziert</p>
-            <p className="text-xs text-zinc-400">Ausgestellt von Thomas Sander Learning</p>
+            <p className="text-xs text-zinc-400">Ausgestellt von AI Act Academy</p>
           </div>
         </div>
 
         {/* Certificate */}
         <div className="bg-white rounded-3xl border border-zinc-200 shadow-sm overflow-hidden">
           <div className="bg-zinc-900 px-7 py-6 text-center">
-            <p className="text-[0.6rem] font-semibold text-zinc-500 uppercase tracking-[0.2em] mb-1">Thomas Sander Learning</p>
+            <p className="text-[0.6rem] font-semibold text-zinc-500 uppercase tracking-[0.2em] mb-1">AI Act Academy</p>
             <h1 className="text-xl font-bold text-white tracking-tight">Zertifikat</h1>
             <p className="text-xs text-zinc-400 mt-1">EU AI Act — Grundlagenschulung</p>
           </div>
@@ -77,7 +77,7 @@ export default function VerifyContent() {
 
         <div className="mt-6 text-center">
           <Link href="/" className="text-xs text-zinc-400 hover:text-zinc-600 transition-colors">
-            Thomas Sander Learning →
+            AI Act Academy →
           </Link>
         </div>
       </div>

@@ -12,7 +12,7 @@ export interface CourseProgress {
   userName?: string;
 }
 
-const STORAGE_KEY = "tsl_progress";
+const STORAGE_KEY = "aaa_progress";
 
 export function getProgress(): CourseProgress {
   if (typeof window === "undefined") return { modules: {} };

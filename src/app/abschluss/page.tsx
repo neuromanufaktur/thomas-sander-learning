@@ -126,7 +126,7 @@ export default function AbschlussPage() {
         >
           {/* Top bar */}
           <div className="bg-zinc-900 px-7 py-6 text-center">
-            <p className="text-[0.6rem] font-semibold text-zinc-500 uppercase tracking-[0.2em] mb-1">Thomas Sander Learning</p>
+            <p className="text-[0.6rem] font-semibold text-zinc-500 uppercase tracking-[0.2em] mb-1">AI Act Academy</p>
             <h2 className="text-xl font-bold text-white tracking-tight">Zertifikat</h2>
             <p className="text-xs text-zinc-400 mt-1">EU AI Act — Grundlagenschulung</p>
           </div>

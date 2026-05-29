@@ -25,7 +25,7 @@ export default function KursPage() {
           <Link href="/" className="text-sm text-zinc-400 hover:text-zinc-700 transition-colors">
             ← Zurück
           </Link>
-          <span className="text-sm font-semibold text-zinc-900">Thomas Sander Learning</span>
+          <span className="text-sm font-semibold text-zinc-900">AI Act Academy</span>
           <span className="text-xs font-mono text-zinc-400">{done.size}/{modules.length}</span>
         </div>
       </header>
